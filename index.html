@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10131f">
+<title>Rushi AI Studio</title>
+<style>
+:root{color-scheme:dark;--bg:#0d1020;--panel:#171b2d;--muted:#aab1c5;--line:#2a3048;--accent:#8b7cff;--cyan:#5de1df}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#25204a 0,transparent 34%),var(--bg);color:#f7f7ff;font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:920px;margin:auto;padding:22px 16px 48px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:28px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:19px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--accent),var(--cyan));display:grid;place-items:center;color:#10131f;font-size:21px}
+.pill{border:1px solid #3a4261;color:#c9c4ff;padding:7px 11px;border-radius:30px;font-size:12px}
+h1{font-size:clamp(29px,6vw,46px);line-height:1.08;margin:0 0 10px;letter-spacing:-1.2px}.grad{background:linear-gradient(90deg,#a99cff,#67e4df);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);line-height:1.55;margin:0 0 24px;max-width:650px}
+.card{background:rgba(23,27,45,.94);border:1px solid var(--line);border-radius:20px;padding:18px;margin:15px 0;box-shadow:0 16px 45px #0002}
+label{display:block;font-size:13px;color:#d9dcef;margin:0 0 9px;font-weight:650}
+textarea,select,input{width:100%;background:#0f1323;color:#fff;border:1px solid #343b58;border-radius:12px;padding:13px;font:inherit;outline:none}
+textarea{min-height:126px;resize:vertical}textarea:focus,select:focus,input:focus{border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:16px}
+button{border:0;border-radius:13px;padding:14px 18px;font:700 15px system-ui;cursor:pointer}
+.primary{width:100%;margin-top:17px;color:#10131f;background:linear-gradient(90deg,#a99cff,#67e4df)}
+.secondary{background:#252b43;color:#e9eaff;border:1px solid #3a4261}
+.note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:12px}
+.status{display:none;padding:13px;border-radius:12px;margin-top:14px;background:#222943;color:#dce5ff;line-height:1.5;font-size:13px}
+.preview{min-height:190px;border:1px dashed #465071;border-radius:15px;display:grid;place-items:center;text-align:center;padding:18px;color:var(--muted);background:linear-gradient(135deg,#141a2d,#17142a)}
+.preview video{width:100%;max-height:460px;border-radius:12px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.feature{background:#111629;border:1px solid var(--line);border-radius:13px;padding:13px}.feature b{display:block;font-size:13px;margin-bottom:5px}.feature span{font-size:12px;color:var(--muted)}
+footer{color:#8991aa;font-size:12px;text-align:center;margin-top:25px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.features{grid-template-columns:1fr}.wrap{padding:17px 13px 35px}.card{padding:15px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><div class="logo">▶</div><span>Rushi AI Studio</span></div>
+    <span class="pill">BETA • WEB APP</span>
+  </header>
+  <h1>Turn your ideas into <span class="grad">AI videos.</span></h1>
+  <p class="sub">Create short-form story videos for YouTube Shorts and Reels. Write a prompt, choose your format, and send it to your connected video-generation service.</p>
+
+  <section class="card">
+    <label for="prompt">Describe your video</label>
+    <textarea id="prompt" placeholder="Example: A mysterious train arrives at a quiet Indian village at midnight. Cinematic realistic look, suspenseful atmosphere..."></textarea>
+    <div class="grid">
+      <div><label for="style">Video style</label><select id="style"><option>Realistic cinematic</option><option>3D animation</option><option>Cartoon comedy</option><option>Documentary</option></select></div>
+      <div><label for="language">Story language</label><select id="language"><option>Hindi</option><option>Marathi</option><option>English</option></select></div>
+      <div><label for="ratio">Aspect ratio</label><select id="ratio"><option value="9:16">9:16 — Shorts / Reels</option><option value="16:9">16:9 — YouTube</option><option value="1:1">1:1 — Square</option></select></div>
+      <div><label for="duration">Clip duration</label><select id="duration"><option value="5">5 seconds</option><option value="10">10 seconds</option><option value="15">15 seconds</option><option value="30">30 seconds (if supported)</option></select></div>
+      <div><label for="engine">Generation engine</label><select id="engine"><option value="credits">Free-credit API</option><option value="opensource">Open-source model</option></select></div>
+      <div><label for="endpoint">Backend endpoint</label><input id="endpoint" placeholder="/api/generate" value="/api/generate"></div>
+    </div>
+    <button class="primary" id="generate">✦ Generate video</button>
+    <div class="status" id="status" role="status"></div>
+    <p class="note">This starter interface is ready, but video generation is not connected yet. Next, we’ll connect a secure backend and an AI video provider. Never paste an API secret into this page.</p>
+  </section>
+
+  <section class="card">
+    <label>Video preview</label>
+    <div class="preview" id="preview"><div><div style="font-size:34px;margin-bottom:8px">▣</div><b>Your generated video will appear here</b><div class="note">MP4 preview will show after the AI engine is connected.</div></div></div>
+  </section>
+
+  <section class="card">
+    <label>Studio features</label>
+    <div class="features">
+      <div class="feature"><b>✍️ Text to video</b><span>Turn a written idea into a video job.</span></div>
+      <div class="feature"><b>🖼️ Image to video</b><span>Planned for the next version.</span></div>
+      <div class="feature"><b>🎬 Shorts format</b><span>Vertical 9:16 video workflow.</span></div>
+    </div>
+  </section>
+  <footer>Rushi AI Studio • Starter build • Keep API keys on the server</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+$('generate').addEventListener('click', async()=>{
+  const prompt=$('prompt').value.trim(), endpoint=$('endpoint').value.trim();
+  const status=$('status'), button=$('generate');
+  status.style.display='block';
+  if(!prompt){status.textContent='Please write a video prompt first.';return;}
+  if(!endpoint){status.textContent='Add your backend endpoint first.';return;}
+  const payload={prompt,style:$('style').value,language:$('language').value,aspect_ratio:$('ratio').value,duration_seconds:Number($('duration').value),engine:$('engine').value};
+  button.disabled=true;button.textContent='Sending request…';
+  try{
+    const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    if(!response.ok) throw new Error('Server returned '+response.status);
+    const data=await response.json();
+    if(data.video_url){
+      $('preview').innerHTML='';
+      const video=document.createElement('video');video.controls=true;video.src=data.video_url;$('preview').appendChild(video);
+      status.textContent='Video is ready!';
+    }else if(data.job_id){status.textContent='Your video job was submitted. Job ID: '+data.job_id+'. Add job-status polling in the backend integration step.';}
+    else{status.textContent='Request sent. Server response: '+JSON.stringify(data);}
+  }catch(err){
+    status.textContent='The AI engine is not connected yet. This is expected in the starter version. Next step: deploy a secure backend at '+endpoint+'. Details: '+err.message;
+  }finally{button.disabled=false;button.textContent='✦ Generate video';}
+});
+</script>
+</body>
+</html>
